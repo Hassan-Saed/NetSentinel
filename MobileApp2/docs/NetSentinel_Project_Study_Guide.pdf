@@ -1,0 +1,806 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R] /Count 22 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 642 >>
+stream
+BT
+/F2 20 Tf 54 790 Td (NetSentinel Project Study Guide) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (WiFi Monitoring, Alerting, and Secure Chat System) Tj
+/F1 10 Tf 54 742 Td (Architecture: Client-Server over TCP sockets) Tj
+/F1 10 Tf 54 728 Td (Backend: Java Maven server on port 20197) Tj
+/F1 10 Tf 54 714 Td (Mobile App: Flutter TCP client for Android/iOS) Tj
+/F1 10 Tf 54 700 Td (Desktop App: Flutter admin panel UI) Tj
+/F1 10 Tf 54 686 Td (Database: MySQL database named netsentinel) Tj
+/F1 10 Tf 54 672 Td (This PDF is a direct local study guide generated from the current project code.) Tj
+/F1 9 Tf 270 28 Td (Page 1 of 22) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2078 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (1. Project Idea) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (NetSentinel is a real-time network monitoring and messaging project. The main idea is to) Tj
+/F1 10 Tf 54 742 Td (have one central Java server that listens for TCP socket connections. Mobile clients) Tj
+/F1 10 Tf 54 728 Td (connect to it, authenticate using a device name, send chat messages, receive server) Tj
+/F1 10 Tf 54 714 Td (broadcasts, receive alerts, and see the list of currently online users.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (The project demonstrates Network Programming concepts: TCP sockets, client-server) Tj
+/F1 10 Tf 54 672 Td (design, multithreading, JSON protocol design, broadcast messaging, database persistence,) Tj
+/F1 10 Tf 54 658 Td (GUI applications, reconnection handling, simulated clients, and performance testing.) Tj
+/F1 10 Tf 54 644 Td () Tj
+/F1 10 Tf 54 630 Td (The Java backend is the core of the system. It accepts clients, creates one thread per) Tj
+/F1 10 Tf 54 616 Td (client, stores connected clients in a thread-safe map, routes messages according to) Tj
+/F1 10 Tf 54 602 Td (their type, saves chat messages to MySQL, and broadcasts updates to the clients.) Tj
+/F1 10 Tf 54 588 Td () Tj
+/F1 10 Tf 54 574 Td (The Flutter mobile app is the real client application. It connects to the server, sends) Tj
+/F1 10 Tf 54 560 Td (AUTH and CHAT messages, displays dashboard information, online users, chat, alerts, and) Tj
+/F1 10 Tf 54 546 Td (profile details. It also reconnects automatically if the server disconnects) Tj
+/F1 10 Tf 54 532 Td (unexpectedly.) Tj
+/F1 10 Tf 54 518 Td () Tj
+/F1 10 Tf 54 504 Td (The Flutter desktop app is the admin panel UI. It contains dashboard, clients,) Tj
+/F1 10 Tf 54 490 Td (monitoring, logs, and settings screens. The current desktop code is mainly a) Tj
+/F1 10 Tf 54 476 Td (graphical/admin interface with static sample data, while the live networking logic) Tj
+/F1 10 Tf 54 462 Td (exists in the Java server and the mobile app.) Tj
+/F1 10 Tf 54 448 Td () Tj
+/F1 9 Tf 270 28 Td (Page 2 of 22) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1636 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (2. System Architecture) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (Runtime flow:) Tj
+/F1 10 Tf 54 742 Td () Tj
+/F1 10 Tf 54 728 Td (1. MySQL database is created using NetSentinelDB.sql.) Tj
+/F1 10 Tf 54 714 Td (2. Main.java starts DatabaseManager.connect\(\).) Tj
+/F1 10 Tf 54 700 Td (3. Main.java creates Server on port 20197.) Tj
+/F1 10 Tf 54 686 Td (4. Server.startServer\(\) waits for clients using ServerSocket.accept\(\).) Tj
+/F1 10 Tf 54 672 Td (5. A mobile client opens a TCP socket connection.) Tj
+/F1 10 Tf 54 658 Td (6. Server creates a ClientHandler for that socket.) Tj
+/F1 10 Tf 54 644 Td (7. ClientHandler reads the first line as AUTH JSON.) Tj
+/F1 10 Tf 54 630 Td (8. ClientManager stores the client in a ConcurrentHashMap.) Tj
+/F1 10 Tf 54 616 Td (9. Server broadcasts a SYSTEM joined message.) Tj
+/F1 10 Tf 54 602 Td (10. Server broadcasts USERS list to all clients.) Tj
+/F1 10 Tf 54 588 Td (11. Clients send CHAT messages.) Tj
+/F1 10 Tf 54 574 Td (12. Server saves CHAT messages using MessageDAO.) Tj
+/F1 10 Tf 54 560 Td (13. Server broadcasts CHAT messages to other connected clients.) Tj
+/F1 10 Tf 54 546 Td (14. When a client disconnects, server removes it and broadcasts updated USERS list.) Tj
+/F1 10 Tf 54 532 Td () Tj
+/F1 10 Tf 54 518 Td (Logical diagram:) Tj
+/F1 10 Tf 54 504 Td () Tj
+/F1 10 Tf 54 490 Td (Mobile App <--> Java TCP Server <--> MySQL Database) Tj
+/F1 10 Tf 54 476 Td (Desktop Admin Panel provides the graphical admin interface and represents) Tj
+/F1 10 Tf 54 462 Td (monitoring/admin features.) Tj
+/F1 10 Tf 54 448 Td () Tj
+/F1 9 Tf 270 28 Td (Page 3 of 22) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2039 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (3. Communication Protocol) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (The project uses line-based JSON over TCP. Every message is converted to a JSON string) Tj
+/F1 10 Tf 54 742 Td (and then sent with a newline character. This is important because the Java server reads) Tj
+/F1 10 Tf 54 728 Td (messages using BufferedReader.readLine\(\). Without the newline, the server would keep) Tj
+/F1 10 Tf 54 714 Td (waiting.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (The shared message format is based on the Java Message class:) Tj
+/F1 10 Tf 54 672 Td () Tj
+/F1 10 Tf 54 658 Td (public class Message { private String type; private String sender; private String ) Tj
+/F1 10 Tf 54 644 Td (content; }) Tj
+/F1 10 Tf 54 630 Td () Tj
+/F1 10 Tf 54 616 Td (Fields:) Tj
+/F1 10 Tf 54 602 Td () Tj
+/F1 10 Tf 54 588 Td (type: category of the message such as AUTH, CHAT, SYSTEM, ALERT, USERS, or ERROR.) Tj
+/F1 10 Tf 54 574 Td () Tj
+/F1 10 Tf 54 560 Td (sender: who sent the message. For clients this is the device name. For server messages) Tj
+/F1 10 Tf 54 546 Td (this is usually SERVER.) Tj
+/F1 10 Tf 54 532 Td () Tj
+/F1 10 Tf 54 518 Td (content: the actual message body.) Tj
+/F1 10 Tf 54 504 Td (Authentication message example:) Tj
+/F1 10 Tf 54 490 Td () Tj
+/F1 10 Tf 54 476 Td ({"type":"AUTH","sender":"Ahmed Phone","content":"LOGIN"}) Tj
+/F1 10 Tf 54 462 Td (Chat message example:) Tj
+/F1 10 Tf 54 448 Td () Tj
+/F1 10 Tf 54 434 Td ({"type":"CHAT","sender":"Ahmed Phone","content":"Hello"}) Tj
+/F1 10 Tf 54 420 Td (System broadcast example:) Tj
+/F1 10 Tf 54 406 Td () Tj
+/F1 10 Tf 54 392 Td ({"type":"SYSTEM","sender":"SERVER","content":"Ahmed joined the chat!"}) Tj
+/F1 10 Tf 54 378 Td (Online users message example:) Tj
+/F1 10 Tf 54 364 Td () Tj
+/F1 10 Tf 54 350 Td ({"type":"USERS","sender":"SERVER","content":"["Ahmed","Sara"]"}) Tj
+/F1 10 Tf 54 336 Td (The mobile app decodes this content with jsonDecode and rebuilds the online users list.) Tj
+/F1 10 Tf 54 322 Td () Tj
+/F1 9 Tf 270 28 Td (Page 4 of 22) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 1099 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (4. Database Design) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (Database name: netsentinel.) Tj
+/F1 10 Tf 54 742 Td (Table users stores client/user information: id, username, device_name, ip_address,) Tj
+/F1 10 Tf 54 728 Td (status, created_at.) Tj
+/F1 10 Tf 54 714 Td () Tj
+/F1 10 Tf 54 700 Td (Table messages stores chat messages: id, sender, content, message_type, created_at. This) Tj
+/F1 10 Tf 54 686 Td (table is currently used by MessageDAO.saveMessage\(\).) Tj
+/F1 10 Tf 54 672 Td () Tj
+/F1 10 Tf 54 658 Td (Table blocked_clients stores blocked users and reasons.) Tj
+/F1 10 Tf 54 644 Td (Table admin_accounts stores admin usernames and passwords.) Tj
+/F1 10 Tf 54 630 Td (Table logs stores log messages and timestamps.) Tj
+/F1 10 Tf 54 616 Td (Current active database feature: saving CHAT messages into the messages table using JDBC) Tj
+/F1 10 Tf 54 602 Td (PreparedStatement. PreparedStatement is used because it is cleaner and safer than SQL) Tj
+/F1 10 Tf 54 588 Td (string concatenation.) Tj
+/F1 10 Tf 54 574 Td () Tj
+/F1 9 Tf 270 28 Td (Page 5 of 22) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 1200 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (5. Backend: Main.java) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (Main.java is the entry point of the backend server.) Tj
+/F1 10 Tf 54 742 Td (It first calls DatabaseManager.connect\(\) to open the MySQL connection.) Tj
+/F1 10 Tf 54 728 Td (It creates Server server = new Server\(20197\). This opens the socket server on port) Tj
+/F1 10 Tf 54 714 Td (20197.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (It creates a serverThread that runs server.startServer\(\). This thread accepts incoming) Tj
+/F1 10 Tf 54 672 Td (client connections.) Tj
+/F1 10 Tf 54 658 Td () Tj
+/F1 10 Tf 54 644 Td (It creates ServerConsole console = new ServerConsole\(server\) and starts it in) Tj
+/F1 10 Tf 54 630 Td (consoleThread. This allows admin commands to run while the server is also accepting) Tj
+/F1 10 Tf 54 616 Td (clients.) Tj
+/F1 10 Tf 54 602 Td () Tj
+/F1 10 Tf 54 588 Td (The reason for using two threads is that both accepting clients and reading console) Tj
+/F1 10 Tf 54 574 Td (commands are blocking operations. If they were on one thread, one operation would stop) Tj
+/F1 10 Tf 54 560 Td (the other.) Tj
+/F1 10 Tf 54 546 Td () Tj
+/F1 9 Tf 270 28 Td (Page 6 of 22) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 1453 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (6. Backend: Server.java) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (Server.java is responsible for opening the TCP listening socket and accepting clients.) Tj
+/F1 10 Tf 54 742 Td () Tj
+/F1 10 Tf 54 728 Td (The constructor receives a port and creates new ServerSocket\(port\). For this project the) Tj
+/F1 10 Tf 54 714 Td (port is 20197.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (startServer\(\) contains the main accept loop. It keeps running while the server socket is) Tj
+/F1 10 Tf 54 672 Td (not closed.) Tj
+/F1 10 Tf 54 658 Td () Tj
+/F1 10 Tf 54 644 Td (Inside the loop, serverSocket.accept\(\) waits until a client connects. When a client) Tj
+/F1 10 Tf 54 630 Td (connects, the server creates a new ClientHandler\(socket\), wraps it in a Thread, and) Tj
+/F1 10 Tf 54 616 Td (starts the thread.) Tj
+/F1 10 Tf 54 602 Td () Tj
+/F1 10 Tf 54 588 Td (This is the main multithreading behavior: every connected client has its own) Tj
+/F1 10 Tf 54 574 Td (ClientHandler thread, so multiple clients can communicate at the same time.) Tj
+/F1 10 Tf 54 560 Td () Tj
+/F1 10 Tf 54 546 Td (shutdownServer\(\) sends a shutdown message to clients, closes client handlers, closes the) Tj
+/F1 10 Tf 54 532 Td (server socket, and prints that shutdown completed.) Tj
+/F1 10 Tf 54 518 Td () Tj
+/F1 10 Tf 54 504 Td (closeServerSocket\(\) safely closes the ServerSocket if an error occurs.) Tj
+/F1 9 Tf 270 28 Td (Page 7 of 22) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 3313 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (7. Backend: ClientHandler.java) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (ClientHandler is the most important backend class. It represents one connected client.) Tj
+/F1 10 Tf 54 742 Td () Tj
+/F1 10 Tf 54 728 Td (Important fields: Socket socket, BufferedReader bufferedReader, BufferedWriter) Tj
+/F1 10 Tf 54 714 Td (bufferedWriter, String clientUsername, String clientIP, boolean registered.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (The constructor creates input and output streams from the socket. It reads the first) Tj
+/F1 10 Tf 54 672 Td (line as authJson. It uses JsonUtil.fromJson\(authJson, Message.class\) to parse it. It) Tj
+/F1 10 Tf 54 658 Td (extracts username from authMessage.getSender\(\).) Tj
+/F1 10 Tf 54 644 Td () Tj
+/F1 10 Tf 54 630 Td (After that it calls ClientManager.addClient\(clientUsername, this\). If the username) Tj
+/F1 10 Tf 54 616 Td (already exists, it sends an ERROR message and closes the connection. If successful,) Tj
+/F1 10 Tf 54 602 Td (registered becomes true.) Tj
+/F1 10 Tf 54 588 Td () Tj
+/F1 10 Tf 54 574 Td (Then the server broadcasts a SYSTEM message saying username joined the chat, and calls) Tj
+/F1 10 Tf 54 560 Td (broadcastOnlineUsers\(\) so all clients receive the updated online users list.) Tj
+/F1 10 Tf 54 546 Td () Tj
+/F1 10 Tf 54 532 Td (run\(\) is the loop for reading messages from this client. It uses) Tj
+/F1 10 Tf 54 518 Td (bufferedReader.readLine\(\), converts each line from JSON into Message, validates it, and) Tj
+/F1 10 Tf 54 504 Td (then sends it to handleMessage\(\). If readLine\(\) returns null, the client disconnected) Tj
+/F1 10 Tf 54 490 Td (and closeEverything\(\) is called.) Tj
+/F1 10 Tf 54 476 Td () Tj
+/F1 10 Tf 54 462 Td (handleMessage\(\) switches on message.getType\(\). CHAT goes to handleChatMessage, SYSTEM) Tj
+/F1 10 Tf 54 448 Td (goes to handleSystemMessage, ALERT goes to handleAlertMessage, AUTH goes to) Tj
+/F1 10 Tf 54 434 Td (handleAuthMessage.) Tj
+/F1 10 Tf 54 420 Td () Tj
+/F1 10 Tf 54 406 Td (handleChatMessage\(\) prints the chat, saves it using MessageDAO.saveMessage\(message\),) Tj
+/F1 10 Tf 54 392 Td (then broadcasts it to other clients.) Tj
+/F1 10 Tf 54 378 Td () Tj
+/F1 10 Tf 54 364 Td (broadcastMessage\(\) loops over ClientManager.getClients\(\).values\(\) and sends the message) Tj
+/F1 10 Tf 54 350 Td (to every client except the sender.) Tj
+/F1 10 Tf 54 336 Td () Tj
+/F1 10 Tf 54 322 Td (broadcastToAll\(\) sends a message to all connected clients, including the sender. It is) Tj
+/F1 10 Tf 54 308 Td (used for USERS list updates.) Tj
+/F1 10 Tf 54 294 Td () Tj
+/F1 10 Tf 54 280 Td (broadcastOnlineUsers\(\) gets usernames from ClientManager.getOnlineUsernames\(\), converts) Tj
+/F1 10 Tf 54 266 Td (them to JSON, wraps them inside a Message with type USERS, and broadcasts the message to) Tj
+/F1 10 Tf 54 252 Td (all clients.) Tj
+/F1 10 Tf 54 238 Td () Tj
+/F1 10 Tf 54 224 Td (removeClientHandler\(\) removes a disconnected client only if it was registered. Then it) Tj
+/F1 10 Tf 54 210 Td (broadcasts that the user left and sends the updated USERS list.) Tj
+/F1 10 Tf 54 196 Td () Tj
+/F1 10 Tf 54 182 Td (closeEverything\(\) calls removeClientHandler\(\), closes streams, and closes the socket.) Tj
+/F1 10 Tf 54 168 Td () Tj
+/F1 9 Tf 270 28 Td (Page 8 of 22) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 1459 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (8. Backend: ClientManager.java) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (ClientManager stores connected clients and blocked clients.) Tj
+/F1 10 Tf 54 742 Td (The online clients are stored in ConcurrentHashMap<String, ClientHandler>.) Tj
+/F1 10 Tf 54 728 Td (ConcurrentHashMap is used because many client threads may add, remove, or read clients) Tj
+/F1 10 Tf 54 714 Td (at the same time.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (addClient\(username, handler\) checks if the username already exists. If yes, it returns) Tj
+/F1 10 Tf 54 672 Td (false. Otherwise it stores the handler and returns true.) Tj
+/F1 10 Tf 54 658 Td () Tj
+/F1 10 Tf 54 644 Td (removeClient\(username\) removes disconnected users.) Tj
+/F1 10 Tf 54 630 Td (getClient\(username\) returns a specific client handler, used by kick logic.) Tj
+/F1 10 Tf 54 616 Td (isOnline\(username\) checks if a user is connected.) Tj
+/F1 10 Tf 54 602 Td (blockClient\(username\), unblockClient\(username\), and isBlocked\(username\) manage an in-) Tj
+/F1 10 Tf 54 588 Td (memory blocked clients map.) Tj
+/F1 10 Tf 54 574 Td () Tj
+/F1 10 Tf 54 560 Td (getClients\(\) returns the map of online clients.) Tj
+/F1 10 Tf 54 546 Td (getOnlineUsernames\(\) returns a List<String> containing the currently connected) Tj
+/F1 10 Tf 54 532 Td (usernames. This supports the Online Users List bonus feature.) Tj
+/F1 10 Tf 54 518 Td () Tj
+/F1 9 Tf 270 28 Td (Page 9 of 22) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 1125 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (9. Backend: ServerConsole.java) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (ServerConsole runs in a separate thread and allows admin commands from CMD.) Tj
+/F1 10 Tf 54 742 Td (It continuously reads scanner.nextLine\(\) and sends the command to handleCommand\(\).) Tj
+/F1 10 Tf 54 728 Td () Tj
+/F1 10 Tf 54 714 Td (Supported commands:) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (online-users: prints connected usernames from ClientManager.getClients\(\).) Tj
+/F1 10 Tf 54 672 Td (kick <username>: finds the client, sends a kick message, and closes its connection.) Tj
+/F1 10 Tf 54 658 Td () Tj
+/F1 10 Tf 54 644 Td (block <username>: adds username to the blocked clients map.) Tj
+/F1 10 Tf 54 630 Td (broadcast <message>: creates a SYSTEM message from SERVER and sends it to all clients.) Tj
+/F1 10 Tf 54 616 Td () Tj
+/F1 10 Tf 54 602 Td (stop: shuts down the server and exits the process.) Tj
+/F1 10 Tf 54 588 Td (help: prints available commands.) Tj
+/F1 10 Tf 54 574 Td (The broadcast command is part of the Broadcast Messaging bonus feature.) Tj
+/F1 9 Tf 270 28 Td (Page 10 of 22) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 1190 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (10. Backend: Database Classes) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (DatabaseManager handles the MySQL connection. It uses JDBC URL) Tj
+/F1 10 Tf 54 742 Td (jdbc:mysql://localhost:3306/netsentinel, user root, and the password configured in the) Tj
+/F1 10 Tf 54 728 Td (file.) Tj
+/F1 10 Tf 54 714 Td () Tj
+/F1 10 Tf 54 700 Td (connect\(\) calls DriverManager.getConnection\(\) and stores the result in a static) Tj
+/F1 10 Tf 54 686 Td (Connection.) Tj
+/F1 10 Tf 54 672 Td () Tj
+/F1 10 Tf 54 658 Td (getConnection\(\) returns the same connection so DAO classes can use it.) Tj
+/F1 10 Tf 54 644 Td (MessageDAO saves chat messages. saveMessage\(Message message\) uses SQL INSERT INTO) Tj
+/F1 10 Tf 54 630 Td (messages \(sender, content, message_type\) VALUES \(?, ?, ?\).) Tj
+/F1 10 Tf 54 616 Td () Tj
+/F1 10 Tf 54 602 Td (It fills the PreparedStatement with sender, content, and type. Then executeUpdate\(\)) Tj
+/F1 10 Tf 54 588 Td (inserts the row.) Tj
+/F1 10 Tf 54 574 Td () Tj
+/F1 10 Tf 54 560 Td (This means every CHAT message handled by the server can be persisted in the database.) Tj
+/F1 10 Tf 54 546 Td () Tj
+/F1 9 Tf 270 28 Td (Page 11 of 22) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 1412 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (11. Backend: Utility and Test Clients) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (Message.java is the model used by the protocol. It has type, sender, and content fields) Tj
+/F1 10 Tf 54 742 Td (plus getters.) Tj
+/F1 10 Tf 54 728 Td () Tj
+/F1 10 Tf 54 714 Td (JsonUtil.java wraps Gson. toJson converts Java objects to JSON strings. fromJson) Tj
+/F1 10 Tf 54 700 Td (converts JSON strings back to Java objects.) Tj
+/F1 10 Tf 54 686 Td () Tj
+/F1 10 Tf 54 672 Td (Client.java is a simple Java console client. It connects to localhost:20197, sends AUTH,) Tj
+/F1 10 Tf 54 658 Td (listens for messages in a thread, and sends CHAT messages from terminal input.) Tj
+/F1 10 Tf 54 644 Td () Tj
+/F1 10 Tf 54 630 Td (SimulatedClients.java is a bonus feature. It creates multiple automated users. Each) Tj
+/F1 10 Tf 54 616 Td (simulated user runs in its own thread, connects to the server, sends AUTH, listens for) Tj
+/F1 10 Tf 54 602 Td (broadcasts, sends a number of automated CHAT messages, and then finishes.) Tj
+/F1 10 Tf 54 588 Td () Tj
+/F1 10 Tf 54 574 Td (PerformanceTester.java is a bonus feature. It creates many clients and sends many) Tj
+/F1 10 Tf 54 560 Td (messages quickly. It measures elapsed time with System.nanoTime\(\) and calculates) Tj
+/F1 10 Tf 54 546 Td (throughput as sentMessages / elapsedSeconds.) Tj
+/F1 10 Tf 54 532 Td () Tj
+/F1 9 Tf 270 28 Td (Page 12 of 22) Tj
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 955 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (12. Mobile App: Overview) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (The mobile app is located in MobileApp2/lib/main.dart. It is a full Flutter TCP client.) Tj
+/F1 10 Tf 54 742 Td () Tj
+/F1 10 Tf 54 728 Td (It handles connection to the Java server, AUTH message, CHAT messages, incoming JSON) Tj
+/F1 10 Tf 54 714 Td (messages, online users, alerts, profile data, and automatic reconnection.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (The most important class is NetSentinelController. It extends ChangeNotifier, which) Tj
+/F1 10 Tf 54 672 Td (means it owns app state and tells the UI to rebuild using notifyListeners\(\).) Tj
+/F1 10 Tf 54 658 Td () Tj
+/F1 10 Tf 54 644 Td (The UI is split into ConnectView before connection, and HomeShell after connection.) Tj
+/F1 10 Tf 54 630 Td (HomeShell contains Dashboard, Chat, Alerts, and Profile pages.) Tj
+/F1 10 Tf 54 616 Td () Tj
+/F1 9 Tf 270 28 Td (Page 13 of 22) Tj
+ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 735 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (13. Mobile App: NetSentinelApp and Root Flow) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (main\(\) calls runApp\(const NetSentinelApp\(\)\).) Tj
+/F1 10 Tf 54 742 Td (NetSentinelApp creates MaterialApp, disables debug banner, applies a dark Material 3) Tj
+/F1 10 Tf 54 728 Td (theme, and opens NetSentinelClientScreen.) Tj
+/F1 10 Tf 54 714 Td () Tj
+/F1 10 Tf 54 700 Td (NetSentinelClientScreen owns NetSentinelController and uses AnimatedBuilder. If) Tj
+/F1 10 Tf 54 686 Td (controller.isConnected is false, it shows ConnectView. If true, it shows HomeShell.) Tj
+/F1 10 Tf 54 672 Td () Tj
+/F1 10 Tf 54 658 Td (This is the main conditional navigation of the app.) Tj
+/F1 9 Tf 270 28 Td (Page 14 of 22) Tj
+ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 3032 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (14. Mobile App: NetSentinelController) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (NetSentinelController is responsible for all networking and state.) Tj
+/F1 10 Tf 54 742 Td (Networking fields: Socket? _socket, StreamSubscription<String>? _subscription, Timer?) Tj
+/F1 10 Tf 54 728 Td (_reconnectTimer.) Tj
+/F1 10 Tf 54 714 Td () Tj
+/F1 10 Tf 54 700 Td (Connection fields: host, port, deviceName, statusText, errorMessage, isConnecting,) Tj
+/F1 10 Tf 54 686 Td (isConnected, autoReconnectEnabled, connectedAt, reconnectAttempts, _manualDisconnect.) Tj
+/F1 10 Tf 54 672 Td () Tj
+/F1 10 Tf 54 658 Td (State lists: messages, alerts, onlineUsers.) Tj
+/F1 10 Tf 54 644 Td (connect\(\) opens a TCP connection using Socket.connect\(host, port, timeout\). On success) Tj
+/F1 10 Tf 54 630 Td (it marks connected, starts listening to incoming lines, and sends AUTH.) Tj
+/F1 10 Tf 54 616 Td () Tj
+/F1 10 Tf 54 602 Td (Incoming bytes are decoded with utf8.decoder and split by LineSplitter because the Java) Tj
+/F1 10 Tf 54 588 Td (server sends newline-separated messages.) Tj
+/F1 10 Tf 54 574 Td () Tj
+/F1 10 Tf 54 560 Td (sendPacket\(\) writes jsonEncode\(packet\) plus newline to the socket. The newline is) Tj
+/F1 10 Tf 54 546 Td (required for Java readLine\(\).) Tj
+/F1 10 Tf 54 532 Td () Tj
+/F1 10 Tf 54 518 Td (sendChat\(\) adds the local outgoing message to the UI and sends a CHAT packet to the) Tj
+/F1 10 Tf 54 504 Td (server.) Tj
+/F1 10 Tf 54 490 Td () Tj
+/F1 10 Tf 54 476 Td (sendStatusUpdate\(\) sends a SYSTEM message saying the device is online.) Tj
+/F1 10 Tf 54 462 Td (disconnect\(\) is manual disconnect. It cancels timers, listener, and socket, and prevents) Tj
+/F1 10 Tf 54 448 Td (auto reconnect.) Tj
+/F1 10 Tf 54 434 Td () Tj
+/F1 10 Tf 54 420 Td (_handleServerLine\(\) receives one line from the server. It tries to parse JSON. If) Tj
+/F1 10 Tf 54 406 Td (parsing fails, it treats the line as plain server text.) Tj
+/F1 10 Tf 54 392 Td () Tj
+/F1 10 Tf 54 378 Td (_handleJsonMessage\(\) routes incoming messages by type: USERS updates users, ALERT) Tj
+/F1 10 Tf 54 364 Td (creates alert, CHAT adds message, SYSTEM adds system activity, ERROR shows error and) Tj
+/F1 10 Tf 54 350 Td (disconnects.) Tj
+/F1 10 Tf 54 336 Td () Tj
+/F1 10 Tf 54 322 Td (_decodeUsers\(\) can parse online users from JSON array stored in content, or fallback) Tj
+/F1 10 Tf 54 308 Td (comma-separated text.) Tj
+/F1 10 Tf 54 294 Td () Tj
+/F1 10 Tf 54 280 Td (_replaceUsers\(\) rebuilds onlineUsers list from server data.) Tj
+/F1 10 Tf 54 266 Td (_syncUserFromSystemContent\(\) is fallback logic that reads joined/left text and updates) Tj
+/F1 10 Tf 54 252 Td (online users.) Tj
+/F1 10 Tf 54 238 Td () Tj
+/F1 10 Tf 54 224 Td (_handleDisconnect\(\) reacts to lost socket and schedules reconnect.) Tj
+/F1 10 Tf 54 210 Td (_scheduleReconnect\(\) waits a delay then calls connect\(\) again, unless the user) Tj
+/F1 10 Tf 54 196 Td (disconnected manually.) Tj
+/F1 10 Tf 54 182 Td () Tj
+/F1 9 Tf 270 28 Td (Page 15 of 22) Tj
+ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 1618 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (15. Mobile App: Screens) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (ConnectView is the first screen. It has text fields for device name, server IP, and) Tj
+/F1 10 Tf 54 742 Td (port. It also has quick chips for Android emulator 10.0.2.2, localhost 127.0.0.1, and) Tj
+/F1 10 Tf 54 728 Td (Genymotion 10.0.3.2.) Tj
+/F1 10 Tf 54 714 Td () Tj
+/F1 10 Tf 54 700 Td (HomeShell contains the bottom navigation bar. Pages are DashboardView, ChatView,) Tj
+/F1 10 Tf 54 686 Td (AlertsView, and ProfileView.) Tj
+/F1 10 Tf 54 672 Td () Tj
+/F1 10 Tf 54 658 Td (DashboardView shows metrics: online users count, messages count, alerts count, and) Tj
+/F1 10 Tf 54 644 Td (connection status. It also shows online clients, recent alerts, and recent activity.) Tj
+/F1 10 Tf 54 630 Td () Tj
+/F1 10 Tf 54 616 Td (ChatView shows messages and a text field. When the send button is pressed, it calls) Tj
+/F1 10 Tf 54 602 Td (controller.sendChat\(\). Messages are displayed using ChatBubble.) Tj
+/F1 10 Tf 54 588 Td () Tj
+/F1 10 Tf 54 574 Td (AlertsView displays server and security alerts using AlertTile.) Tj
+/F1 10 Tf 54 560 Td (ProfileView shows device name, server address, status, connected time, and a disconnect) Tj
+/F1 10 Tf 54 546 Td (button.) Tj
+/F1 10 Tf 54 532 Td () Tj
+/F1 10 Tf 54 518 Td (Helper widgets include InputPanel, NetTextField, QuickHostChip, ShieldMark, AppHeader,) Tj
+/F1 10 Tf 54 504 Td (MetricCard, ClientTile, ActivityTile, AlertTile, ChatBubble, StatusBanner, EmptyPanel,) Tj
+/F1 10 Tf 54 490 Td (and ProfileRow.) Tj
+/F1 10 Tf 54 476 Td () Tj
+/F1 9 Tf 270 28 Td (Page 16 of 22) Tj
+ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 772 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (16. Mobile App: Data Classes) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (NetworkMessage represents a chat or system message in the UI. It has sender, content,) Tj
+/F1 10 Tf 54 742 Td (time, incoming, and type.) Tj
+/F1 10 Tf 54 728 Td () Tj
+/F1 10 Tf 54 714 Td (NetworkAlert represents alerts. It has title, body, time, and severity.) Tj
+/F1 10 Tf 54 700 Td (ClientDevice represents an online client. It has name, ipAddress, status, and lastSeen.) Tj
+/F1 10 Tf 54 686 Td () Tj
+/F1 10 Tf 54 672 Td (MessageType enum contains chat and server.) Tj
+/F1 10 Tf 54 658 Td (AlertSeverity enum contains success, warning, and danger.) Tj
+/F1 10 Tf 54 644 Td (AppColors centralizes the dark UI color palette.) Tj
+/F1 9 Tf 270 28 Td (Page 17 of 22) Tj
+ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 1782 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (17. Desktop Admin Panel) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (The desktop admin panel is located in netsentinel_admin.) Tj
+/F1 10 Tf 54 742 Td (main.dart creates NetSentinelApp and HomeScreen. HomeScreen stores selectedIndex and) Tj
+/F1 10 Tf 54 728 Td (switches between Dashboard, Clients Management, Live Monitoring, Analytics & Logs, and) Tj
+/F1 10 Tf 54 714 Td (Settings.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (The layout is a Row with SidebarWidget on the left and selected screen content on the) Tj
+/F1 10 Tf 54 672 Td (right.) Tj
+/F1 10 Tf 54 658 Td () Tj
+/F1 10 Tf 54 644 Td (SidebarWidget displays logo, app name, navigation buttons, and a Server Online status) Tj
+/F1 10 Tf 54 630 Td (box. It receives selectedIndex and onItemSelected callback.) Tj
+/F1 10 Tf 54 616 Td () Tj
+/F1 10 Tf 54 602 Td (DashboardCard is a reusable metric card with title, value, icon, and color.) Tj
+/F1 10 Tf 54 588 Td (DashboardScreen shows static cards for Online Users, Server Status, and Alerts.) Tj
+/F1 10 Tf 54 574 Td (ClientsScreen shows a DataTable with username, IP address, status, and actions. Kick and) Tj
+/F1 10 Tf 54 560 Td (Block buttons are present as UI placeholders.) Tj
+/F1 10 Tf 54 546 Td () Tj
+/F1 10 Tf 54 532 Td (MonitoringScreen shows sample live monitoring logs.) Tj
+/F1 10 Tf 54 518 Td (LogsScreen shows static analytics cards for Messages, Connections, and Alerts.) Tj
+/F1 10 Tf 54 504 Td (SettingsScreen contains a server port text field and Save Settings button.) Tj
+/F1 10 Tf 54 490 Td (Important note: desktop app is currently mainly UI/static admin panel. The live socket) Tj
+/F1 10 Tf 54 476 Td (logic is in the backend server and mobile app.) Tj
+/F1 10 Tf 54 462 Td () Tj
+/F1 9 Tf 270 28 Td (Page 18 of 22) Tj
+ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 1189 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (18. Bonus Features) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (Simulated Clients: implemented in client.SimulatedClients. It creates automated users as) Tj
+/F1 10 Tf 54 742 Td (threads and sends automatic messages.) Tj
+/F1 10 Tf 54 728 Td () Tj
+/F1 10 Tf 54 714 Td (Online Users List: implemented through ClientManager.getOnlineUsernames\(\),) Tj
+/F1 10 Tf 54 700 Td (ClientHandler.broadcastOnlineUsers\(\), and mobile _replaceUsers\(\).) Tj
+/F1 10 Tf 54 686 Td () Tj
+/F1 10 Tf 54 672 Td (Broadcast Messaging: implemented in ClientHandler.broadcastMessage\(\) and ServerConsole) Tj
+/F1 10 Tf 54 658 Td (broadcast command.) Tj
+/F1 10 Tf 54 644 Td () Tj
+/F1 10 Tf 54 630 Td (Graphical User Interface: implemented using Flutter mobile app and Flutter desktop admin) Tj
+/F1 10 Tf 54 616 Td (panel.) Tj
+/F1 10 Tf 54 602 Td () Tj
+/F1 10 Tf 54 588 Td (Reconnection Handling: implemented in mobile _scheduleReconnect\(\) using Timer.) Tj
+/F1 10 Tf 54 574 Td (Performance Testing: implemented in client.PerformanceTester using multiple clients and) Tj
+/F1 10 Tf 54 560 Td (throughput calculation.) Tj
+/F1 10 Tf 54 546 Td () Tj
+/F1 9 Tf 270 28 Td (Page 19 of 22) Tj
+ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Length 1911 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (19. How to Run) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (Run MySQL script NetSentinelDB.sql first.) Tj
+/F1 10 Tf 54 742 Td (Start backend server:) Tj
+/F1 10 Tf 54 728 Td () Tj
+/F1 10 Tf 54 714 Td (cd "D:\\3rd year Stud\\Semester2\\Network ) Tj
+/F1 10 Tf 54 700 Td (Programming\\FinalProject\\NetSentinel\\NetSentinel_Server") Tj
+/F1 10 Tf 54 686 Td () Tj
+/F1 10 Tf 54 672 Td (mvn exec:java -Dexec.mainClass=Main) Tj
+/F1 10 Tf 54 658 Td (Run mobile on emulator:) Tj
+/F1 10 Tf 54 644 Td () Tj
+/F1 10 Tf 54 630 Td (cd "D:\\3rd year Stud\\Semester2\\Network Programming\\FinalProject\\netSentinel Flutter ) Tj
+/F1 10 Tf 54 616 Td (Desktop App\\MobileApp2") Tj
+/F1 10 Tf 54 602 Td () Tj
+/F1 10 Tf 54 588 Td (flutter run -d emulator-5554) Tj
+/F1 10 Tf 54 574 Td (Inside emulator use server IP 10.0.2.2 and port 20197.) Tj
+/F1 10 Tf 54 560 Td (For real phone, use the laptop Wi-Fi IP such as 192.168.1.2 and port 20197.) Tj
+/F1 10 Tf 54 546 Td (Build release APK:) Tj
+/F1 10 Tf 54 532 Td () Tj
+/F1 10 Tf 54 518 Td (flutter build apk --release) Tj
+/F1 10 Tf 54 504 Td (Run desktop admin:) Tj
+/F1 10 Tf 54 490 Td () Tj
+/F1 10 Tf 54 476 Td (cd "D:\\3rd year Stud\\Semester2\\Network Programming\\FinalProject\\netSentinel Flutter ) Tj
+/F1 10 Tf 54 462 Td (Desktop App\\netsentinel_admin") Tj
+/F1 10 Tf 54 448 Td () Tj
+/F1 10 Tf 54 434 Td (flutter run -d windows) Tj
+/F1 10 Tf 54 420 Td (Run simulated clients:) Tj
+/F1 10 Tf 54 406 Td () Tj
+/F1 10 Tf 54 392 Td (mvn exec:java -Dexec.mainClass=client.SimulatedClients -Dexec.args="localhost 20197 ) Tj
+/F1 10 Tf 54 378 Td (5 3") Tj
+/F1 10 Tf 54 364 Td () Tj
+/F1 10 Tf 54 350 Td (Run performance test:) Tj
+/F1 10 Tf 54 336 Td () Tj
+/F1 10 Tf 54 322 Td (mvn exec:java -Dexec.mainClass=client.PerformanceTester -Dexec.args="localhost 20197) Tj
+/F1 10 Tf 54 308 Td ( 10 20") Tj
+/F1 10 Tf 54 294 Td () Tj
+/F1 9 Tf 270 28 Td (Page 20 of 22) Tj
+ET
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 43 0 R >>
+endobj
+45 0 obj
+<< /Length 1094 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (20. Common Problems) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (Connection timed out means the client cannot reach the server IP/port. Make sure server) Tj
+/F1 10 Tf 54 742 Td (is running, use 10.0.2.2 for emulator, use laptop Wi-Fi IP for real phone, and allow) Tj
+/F1 10 Tf 54 728 Td (port 20197 in firewall.) Tj
+/F1 10 Tf 54 714 Td () Tj
+/F1 10 Tf 54 700 Td (Connection refused means the device reached the host but nothing is listening on the) Tj
+/F1 10 Tf 54 686 Td (port. Start the Java server.) Tj
+/F1 10 Tf 54 672 Td () Tj
+/F1 10 Tf 54 658 Td (On Android emulator, 127.0.0.1 means the emulator itself, not your laptop. Use 10.0.2.2.) Tj
+/F1 10 Tf 54 644 Td () Tj
+/F1 10 Tf 54 630 Td (On real phone, both phone and laptop must be on same Wi-Fi network.) Tj
+/F1 10 Tf 54 616 Td (If APK cannot be installed, build release APK instead of debug APK.) Tj
+/F1 10 Tf 54 602 Td (Android userfaultfd warning is usually an emulator/runtime warning and not a project) Tj
+/F1 10 Tf 54 588 Td (bug.) Tj
+/F1 10 Tf 54 574 Td () Tj
+/F1 9 Tf 270 28 Td (Page 21 of 22) Tj
+ET
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 45 0 R >>
+endobj
+47 0 obj
+<< /Length 2247 >>
+stream
+BT
+/F2 15 Tf 54 790 Td (21. Viva Notes) Tj
+/F1 10 Tf 54 770 Td () Tj
+/F1 10 Tf 54 756 Td (If asked what the project is: NetSentinel is a TCP client-server monitoring and chat) Tj
+/F1 10 Tf 54 742 Td (system. Java server handles clients with threads. Flutter mobile clients connect using) Tj
+/F1 10 Tf 54 728 Td (sockets, exchange JSON messages, receive broadcasts, show online users and alerts, and) Tj
+/F1 10 Tf 54 714 Td (reconnect automatically.) Tj
+/F1 10 Tf 54 700 Td () Tj
+/F1 10 Tf 54 686 Td (If asked why TCP: TCP is reliable and ordered, suitable for chat and monitoring) Tj
+/F1 10 Tf 54 672 Td (messages.) Tj
+/F1 10 Tf 54 658 Td () Tj
+/F1 10 Tf 54 644 Td (If asked why threads: each client can send at any time, so one thread per client allows) Tj
+/F1 10 Tf 54 630 Td (concurrency.) Tj
+/F1 10 Tf 54 616 Td () Tj
+/F1 10 Tf 54 602 Td (If asked why JSON: JSON is readable and supported by Java and Dart.) Tj
+/F1 10 Tf 54 588 Td (If asked why ConcurrentHashMap: many ClientHandler threads access the clients map at the) Tj
+/F1 10 Tf 54 574 Td (same time.) Tj
+/F1 10 Tf 54 560 Td () Tj
+/F1 10 Tf 54 546 Td (If asked how broadcast works: server loops through connected ClientHandlers and writes) Tj
+/F1 10 Tf 54 532 Td (the JSON message to each client socket.) Tj
+/F1 10 Tf 54 518 Td () Tj
+/F1 10 Tf 54 504 Td (If asked how users list works: server stores clients in ClientManager and broadcasts) Tj
+/F1 10 Tf 54 490 Td (USERS after each join or leave.) Tj
+/F1 10 Tf 54 476 Td () Tj
+/F1 10 Tf 54 462 Td (If asked how reconnection works: mobile detects socket close/error, starts a Timer, and) Tj
+/F1 10 Tf 54 448 Td (calls connect again unless the user manually disconnected.) Tj
+/F1 10 Tf 54 434 Td () Tj
+/F1 10 Tf 54 420 Td (If asked how performance is measured: PerformanceTester sends many messages from many) Tj
+/F1 10 Tf 54 406 Td (fake clients and computes messages per second.) Tj
+/F1 10 Tf 54 392 Td () Tj
+/F1 10 Tf 54 378 Td (Most important flow to memorize: Mobile connects, sends AUTH, server registers client,) Tj
+/F1 10 Tf 54 364 Td (broadcasts USERS, client sends CHAT, server saves to DB, server broadcasts chat, clients) Tj
+/F1 10 Tf 54 350 Td (update UI.) Tj
+/F1 10 Tf 54 336 Td () Tj
+/F1 9 Tf 270 28 Td (Page 22 of 22) Tj
+ET
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 47 0 R >>
+endobj
+xref
+0 49
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000268 00000 n 
+0000000338 00000 n 
+0000000413 00000 n 
+0000001106 00000 n 
+0000001242 00000 n 
+0000003372 00000 n 
+0000003508 00000 n 
+0000005196 00000 n 
+0000005333 00000 n 
+0000007425 00000 n 
+0000007563 00000 n 
+0000008715 00000 n 
+0000008853 00000 n 
+0000010106 00000 n 
+0000010244 00000 n 
+0000011750 00000 n 
+0000011888 00000 n 
+0000015254 00000 n 
+0000015392 00000 n 
+0000016904 00000 n 
+0000017042 00000 n 
+0000018220 00000 n 
+0000018358 00000 n 
+0000019601 00000 n 
+0000019739 00000 n 
+0000021204 00000 n 
+0000021342 00000 n 
+0000022349 00000 n 
+0000022487 00000 n 
+0000023274 00000 n 
+0000023412 00000 n 
+0000026497 00000 n 
+0000026635 00000 n 
+0000028306 00000 n 
+0000028444 00000 n 
+0000029268 00000 n 
+0000029406 00000 n 
+0000031241 00000 n 
+0000031379 00000 n 
+0000032621 00000 n 
+0000032759 00000 n 
+0000034723 00000 n 
+0000034861 00000 n 
+0000036008 00000 n 
+0000036146 00000 n 
+0000038446 00000 n 
+trailer
+<< /Size 49 /Root 1 0 R >>
+startxref
+38584
+%%EOF
